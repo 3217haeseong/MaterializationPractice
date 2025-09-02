@@ -9,11 +9,11 @@ public:
 	~AddressBook();
 
 	// 연락처 추가.
-	bool AddAddress(Contact*& address);
+	bool AddAddress(Contact& address);
 	// 연락처 검색.
-	void FindAddress(const Contact*& address, Contact*& ret);
+	void FindAddress(std::vector<Contact*>, Contact& ret);
 	// 연락처 삭제.
-	bool DeleteAddress(Contact*& address);
+	bool DeleteAddress(Contact& address);
 	// 전체 연락처 보기.
 	void ViewAllAddress();
 

@@ -121,6 +121,11 @@ int main()
 	#include <stdlib.h>
 	#include <crtdbg.h>
 
+	Contact contact1 = Contact();
+	Contact contact2(contact1);
+
+
+
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 	
 	char InputNumber[20] = {};

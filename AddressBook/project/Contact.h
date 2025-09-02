@@ -6,26 +6,26 @@ class Contact
 public:
 	Contact();
 	~Contact();
-	Contact(char* name, char* phonenumber, char* email);
+	Contact(const char* name, const char* phonenumber, const char* email);
 	// 복사 생성자
-	Contact(const Contact*& other);
+	Contact(const Contact& other);
 
 	// 이동 생성자
 	Contact(Contact&& other);
 	
 
 	// 대입 연산자 오버로딩
-	Contact*& operator=(const Contact*& contact);
-	bool operator==(const Contact*& contact);
+	Contact& operator=(const Contact& contact);
+	bool operator==(const Contact& contact);
 
-	char* GetName() { return Name; }
-	void SetName(char*& name);
+	const char* GetName() { return Name; }
+	void SetName(const char* name);
 
 	inline char* GetPhoneNumber(){ return PhoneNumber; }
-	void SetPhoneNumber(char*& phonenumber);
+	void SetPhoneNumber(const char* phonenumber);
 
-	char* GetEmail() { return Email; }
-	void SetEmail(char*& email);
+	const char* GetEmail() { return Email; }
+	void SetEmail(const char* email);
 
 private:
 	char* Name = nullptr;

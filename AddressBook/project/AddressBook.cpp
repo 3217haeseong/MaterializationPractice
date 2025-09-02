@@ -8,7 +8,7 @@ AddressBook::~AddressBook()
 {
 	for (Contact* contact : Address)
 	{
-		if (contact!=nullptr)
+		if (contact != nullptr)
 		{
 			delete contact;
 		}
@@ -16,7 +16,7 @@ AddressBook::~AddressBook()
 	Address.resize(0);
 }
 
-bool AddressBook::AddAddress(Contact*& address)
+bool AddressBook::AddAddress(Contact& address)
 {
 	int size = Address.size();
 
@@ -32,20 +32,20 @@ bool AddressBook::AddAddress(Contact*& address)
 	
 }
 
-void AddressBook::FindAddress(const Contact*& address, Contact*& ret)
+void AddressBook::FindAddress(Contact& address, Contact& ret)
 {
-	for(Contact * contact : Address)
+	for(Contact* contact : Address)
 	{
-		if (contact == address)
+		if (*contact == address)
 		{
-			ret=contact;
+			ret= *contact;
 		}
 	}
 
 	std::cout << "해당 주소를 찾지 못했습니다.\n";
 }
 
-bool AddressBook::DeleteAddress(Contact*& address)
+bool AddressBook::DeleteAddress(Contact& address)
 {
 	int size = Address.size();
 
